@@ -1,0 +1,18 @@
+{
+    "servers": {
+        "opentofu": {
+            "command": "bunx",
+            "args": [
+                "-y",
+                "@opentofu/opentofu-mcp-server"
+            ]
+        },
+        "cloudflare": {
+            "command": "bunx",
+            "args": [
+                "mcp-remote",
+                "https://docs.mcp.cloudflare.com/mcp"
+            ]
+        }
+    }
+}
