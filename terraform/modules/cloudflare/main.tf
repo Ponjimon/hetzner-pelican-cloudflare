@@ -159,15 +159,21 @@ resource "cloudflare_dns_record" "game" {
 
 # Access Application - Panel
 resource "cloudflare_zero_trust_access_application" "panel" {
-  account_id          = var.cloudflare_account_id
-  name                = "Pelican Panel"
-  domain              = "panel.${var.domain}"
-  type                = "self_hosted"
-  session_duration    = "24h"
-  
+  account_id       = var.cloudflare_account_id
+  name             = "Pelican Panel"
+  domain           = "panel.${var.domain}"
+  type             = "self_hosted"
+  session_duration = "24h"
+
   policies = [
-    cloudflare_zero_trust_access_policy.panel_admin.id,
-    cloudflare_zero_trust_access_policy.bypass_server_ip.id
+    {
+      id         = cloudflare_zero_trust_access_policy.panel_admin.id
+      precedence = 1
+    },
+    {
+      id         = cloudflare_zero_trust_access_policy.bypass_server_ip.id
+      precedence = 2
+    }
   ]
 }
 
@@ -194,15 +200,21 @@ resource "cloudflare_zero_trust_access_policy" "bypass_server_ip" {
 
 # Access Application - Wings
 resource "cloudflare_zero_trust_access_application" "wings" {
-  account_id          = var.cloudflare_account_id
-  name                = "Pelican Wings"
-  domain              = "wings.${var.domain}"
-  type                = "self_hosted"
-  session_duration    = "24h"
+  account_id       = var.cloudflare_account_id
+  name             = "Pelican Wings"
+  domain           = "wings.${var.domain}"
+  type             = "self_hosted"
+  session_duration = "24h"
 
   policies = [
-    cloudflare_zero_trust_access_policy.wings_admin.id,
-    cloudflare_zero_trust_access_policy.bypass_server_ip.id
+    {
+      id         = cloudflare_zero_trust_access_policy.wings_admin.id
+      precedence = 1
+    },
+    {
+      id         = cloudflare_zero_trust_access_policy.bypass_server_ip.id
+      precedence = 2
+    }
   ]
 }
 
@@ -218,14 +230,17 @@ resource "cloudflare_zero_trust_access_policy" "wings_admin" {
 
 # Access Application - SSH
 resource "cloudflare_zero_trust_access_application" "ssh" {
-  account_id          = var.cloudflare_account_id
-  name                = "SSH Access"
-  domain              = "ssh.${var.domain}"
-  type                = "ssh"
-  session_duration    = "24h"
+  account_id       = var.cloudflare_account_id
+  name             = "SSH Access"
+  domain           = "ssh.${var.domain}"
+  type             = "ssh"
+  session_duration = "24h"
 
   policies = [
-    cloudflare_zero_trust_access_policy.ssh_admin.id
+    {
+      id         = cloudflare_zero_trust_access_policy.ssh_admin.id
+      precedence = 1
+    }
   ]
 }
 

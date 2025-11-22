@@ -53,3 +53,20 @@ variable "allowed_ssh_ips" {
   type        = list(string)
   default     = []
 }
+
+variable "s3_access_key" {
+  description = "S3 Access Key for Backend"
+  type        = string
+  sensitive   = true
+}
+
+variable "s3_secret_key" {
+  description = "S3 Secret Key for Backend"
+  type        = string
+  sensitive   = true
+}
+
+variable "s3_endpoint" {
+  description = "S3 Endpoint for Backend"
+  type        = string
+}

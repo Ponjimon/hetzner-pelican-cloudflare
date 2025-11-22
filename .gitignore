@@ -1,5 +1,7 @@
 .terraform
-.env
+.env*
+devcontainer.env
 terraform.tfvars
 node_modules
 dist
+backend.conf
