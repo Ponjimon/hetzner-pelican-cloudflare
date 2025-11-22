@@ -9,3 +9,7 @@ output "server_id" {
 output "server_ipv6" {
   value = hcloud_server.pelican.ipv6_address
 }
+
+output "firewall_id" {
+  value = hcloud_firewall.pelican.id
+}

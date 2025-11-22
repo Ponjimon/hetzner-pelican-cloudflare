@@ -1,3 +1,5 @@
 .terraform
 .env
 terraform.tfvars
+node_modules
+dist

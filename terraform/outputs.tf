@@ -23,6 +23,15 @@ output "admin_password" {
   sensitive = true
 }
 
+output "webhook_url" {
+  value = "https://webhook.${var.domain}"
+}
+
+output "webhook_secret" {
+  value     = random_password.webhook_secret.result
+  sensitive = true
+}
+
 output "next_steps" {
   value = <<EOT
   
@@ -39,6 +48,13 @@ output "next_steps" {
   5. SSH into your server: ssh root@${module.hetzner.server_ip}
   6. Paste the configuration into /etc/pelican/config.yml
   7. Start Wings: systemctl start wings
+
+  8. Configure Webhook in Pelican:
+     - Go to Admin -> Settings -> Webhooks (if available) or configure it via API/Plugin.
+     - URL: https://webhook.${var.domain}
+     - Header: X-Authorization
+     - Secret: (Run 'tofu output -raw webhook_secret' to see it)
+     - Events: created: Allocation, updated: Allocation, deleted: Allocation
   
   Note: Since we are using Cloudflare Tunnel, Wings should be configured to listen on port 8080 locally, 
   and Cloudflare will proxy traffic to it. Ensure "Behind Proxy" is selected if available, 

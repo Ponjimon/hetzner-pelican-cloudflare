@@ -1,0 +1,13 @@
+{
+  "name": "pelican-firewall-worker",
+  "module": "src/index.ts",
+  "type": "module",
+  "dependencies": {
+    "elysia": "^1.4.16",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20251121.0",
+    "typescript": "^5.9.3"
+  }
+}

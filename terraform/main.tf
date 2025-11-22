@@ -15,6 +15,11 @@ resource "random_password" "admin_password" {
   numeric = true
 }
 
+resource "random_password" "webhook_secret" {
+  length  = 32
+  special = false
+}
+
 module "cloudflare" {
   source                = "./modules/cloudflare"
   cloudflare_account_id = var.cloudflare_account_id
@@ -23,6 +28,9 @@ module "cloudflare" {
   server_ip             = module.hetzner.server_ip
   server_ipv6           = module.hetzner.server_ipv6
   admin_email           = var.admin_email
+  hetzner_api_token     = var.hcloud_token
+  hetzner_firewall_id   = module.hetzner.firewall_id
+  webhook_secret        = random_password.webhook_secret.result
 }
 
 module "pelican" {

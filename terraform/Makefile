@@ -5,8 +5,13 @@ endif
 
 init:
 	tofu init -upgrade
+
+build-worker:
+	cd ../worker && bun install && bun build ./src/index.ts --outfile=./dist/worker.js --target=browser
+
 plan:
 	tofu plan
+
 apply:
 	tofu apply
 validate:
